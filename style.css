@@ -1,0 +1,446 @@
+@font-face {
+  font-family: '타닥타닥';
+  src: url('TDTDTadakTadak.ttf');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: '타닥타닥', cursive;
+  background: #E7DBE5;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #fff9f0;
+  min-height: 100vh;
+  padding: 0 0 40px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── 캘린더 헤더 ── */
+.cal-header {
+  background: #F3EFF7;
+  padding: 32px 40px 24px;
+  text-align: center;
+  border-bottom: 3px dashed #f7c8d8;
+}
+
+.cal-header h1 {
+  font-family: '타닥타닥', cursive;
+  font-size: 52px;
+  color: #d46f9a;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 22px;
+  color: #e8a0bc;
+  margin-top: 4px;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.month-nav button {
+  background: #fff;
+  border: 2px solid #f7c8d8;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #d46f9a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-nav button:hover { background: #fde8f0; }
+
+.month-title {
+  font-family: '타닥타닥', cursive;
+  font-size: 34px;
+  color: #d46f9a;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* ── 캘린더 그리드 ── */
+.cal-grid {
+  padding: 24px 40px;
+}
+
+.day-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.day-label {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #d46f9a;
+  padding: 8px 0;
+}
+
+.day-label.sun { color: #e87a7a; }
+.day-label.sat { color: #7a9ee8; }
+
+.dates-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.date-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+  color: #555;
+  border: 2px solid transparent;
+}
+
+.date-cell:hover:not(.empty) {
+  background: #fde8f0;
+  border-color: #f7c8d8;
+  transform: scale(1.1);
+}
+
+.date-cell.sunday { color: #e87a7a; }
+.date-cell.saturday { color: #7a9ee8; }
+
+.date-cell.today {
+  background: #f7c8d8;
+  color: #c04e80;
+  font-weight: 700;
+  border-color: #d46f9a;
+}
+
+.date-cell.has-diary::after {
+  content: '🌸';
+  font-size: 12px;
+  position: absolute;
+  bottom: 2px;
+}
+
+.date-cell.empty { cursor: default; }
+
+.cal-bottom {
+  text-align: center;
+  font-size: 30px;
+  padding: 12px;
+  letter-spacing: 8px;
+}
+
+.cal-hint {
+  text-align: center;
+  font-size: 18px;
+  color: #e8a0bc;
+  padding-bottom: 16px;
+}
+
+/* ── 일기 작성 화면 ── */
+.diary-header {
+  background: #fde8f0;
+  padding: 20px 40px;
+  border-bottom: 3px dashed #f7c8d8;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  background: #fff;
+  border: 2px solid #f7c8d8;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #d46f9a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diary-date-title {
+  flex: 1;
+  font-family: '타닥타닥', cursive;
+  font-size: 30px;
+  color: #d46f9a;
+}
+
+.done-btn {
+  background: #d46f9a;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 8px 24px;
+  font-size: 20px;
+  font-family: '타닥타닥', cursive;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.done-btn:hover { background: #c04e80; }
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 14px 40px;
+  background: #fff5f9;
+  border-bottom: 2px dashed #f7c8d8;
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  background: #fff;
+  border: 2px solid #f7c8d8;
+  border-radius: 16px;
+  padding: 6px 18px;
+  font-size: 18px;
+  font-family: '타닥타닥', cursive;
+  cursor: pointer;
+  color: #d46f9a;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.tool-btn:hover { background: #fde8f0; transform: scale(1.05); }
+
+.diary-canvas {
+  min-height: 420px;
+  position: relative;
+  background: #fff9f0;
+  background-image: repeating-linear-gradient(
+    transparent, transparent 39px, #f0dde8 39px, #f0dde8 40px
+  );
+  overflow: hidden;
+}
+
+.diary-textarea {
+  width: 100%;
+  min-height: 420px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: '타닥타닥', cursive;
+  font-size: 24px;
+  color: #555;
+  line-height: 40px;
+  padding: 10px 40px;
+  resize: none;
+}
+
+/* ── 스티커 패널 ── */
+.sticker-panel {
+  display: none;
+  padding: 16px 40px;
+  background: #fff5f9;
+  border-top: 2px dashed #f7c8d8;
+}
+
+.sticker-panel.open { display: block; }
+
+.panel-title {
+  font-size: 18px;
+  color: #d46f9a;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.sticker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sticker-item {
+  font-size: 32px;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 4px 8px;
+  transition: transform 0.15s;
+  user-select: none;
+}
+
+.sticker-item:hover { transform: scale(1.3); background: #fde8f0; }
+
+/* ── 사진 패널 ── */
+.photo-panel {
+  display: none;
+  padding: 14px 40px;
+  background: #fff5f9;
+  border-top: 2px dashed #f7c8d8;
+}
+
+.photo-panel.open { display: block; }
+
+.photo-upload-area {
+  border: 3px dashed #f7c8d8;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  color: #d46f9a;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.photo-upload-area:hover { background: #fde8f0; }
+
+#photo-input { display: none; }
+
+.preview-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.preview-photo {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #f7c8d8;
+}
+
+/* ── 완성 화면 ── */
+.done-wrap {
+  padding: 40px;
+  text-align: center;
+}
+
+.done-wrap h2 {
+  font-family: '타닥타닥', cursive;
+  font-size: 48px;
+  color: #d46f9a;
+  margin-bottom: 8px;
+}
+
+.done-sub {
+  font-size: 20px;
+  color: #aaa;
+  margin-bottom: 24px;
+}
+
+.done-card {
+  background: #fff;
+  border: 3px solid #f7c8d8;
+  border-radius: 24px;
+  padding: 28px 32px;
+  text-align: left;
+  margin-bottom: 20px;
+  min-height: 200px;
+}
+
+.done-date {
+  font-size: 20px;
+  color: #e8a0bc;
+  margin-bottom: 10px;
+}
+
+.done-text {
+  font-size: 22px;
+  color: #555;
+  line-height: 1.7;
+}
+
+.done-stickers {
+  font-size: 32px;
+  margin-top: 12px;
+  letter-spacing: 6px;
+}
+
+.back-to-cal {
+  background: #d46f9a;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 32px;
+  font-size: 22px;
+  font-family: '타닥타닥', cursive;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-to-cal:hover { background: #c04e80; }
+
+.placed-item {
+  position: absolute;
+  cursor: move;
+  user-select: none;
+  z-index: 10;
+}
+
+.item-delete {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  background: #d46f9a;
+  color: white;
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.diary-canvas {
+  position: relative;
+}
+.resize-handle {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  background: #d46f9a;
+  border-radius: 50%;
+  cursor: se-resize;
+  z-index: 30;
+}
+
+.edit-btn {
+  display: block;
+  margin: 12px auto 0;
+  background: #fff;
+  color: #d46f9a;
+  border: 2px solid #d46f9a;
+  border-radius: 24px;
+  padding: 10px 28px;
+  font-size: 20px;
+  font-family: '타닥타닥', cursive;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edit-btn:hover { background: #fde8f0; }

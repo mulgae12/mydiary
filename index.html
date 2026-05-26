@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 일기장</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 캘린더 화면 -->
+    <div class="screen active" id="screen-cal">
+      <div class="cal-header">
+        <h1 style="color:#C09BC0;">나의 일기장</h1>
+        <p class="subtitle">오늘 뭐했어?</p>
+        <div class="month-nav">
+          <button onclick="changeMonth(-1)">‹</button>
+          <div class="month-title" id="month-title"></div>
+          <button onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid">
+        <div class="day-labels">
+          <div class="day-label sun">일</div>
+          <div class="day-label">월</div>
+          <div class="day-label">화</div>
+          <div class="day-label">수</div>
+          <div class="day-label">목</div>
+          <div class="day-label">금</div>
+          <div class="day-label sat">토</div>
+        </div>
+        <div class="dates-grid" id="dates-grid"></div>
+      </div>
+      <p class="cal-hint">날짜를 눌러 일기를 써요!</p>
+    </div>
+
+    <!-- 일기 작성 화면 -->
+    <div class="screen" id="screen-diary">
+      <div class="diary-header">
+        <button class="back-btn" onclick="goBack()">‹</button>
+        <div class="diary-date-title" id="diary-date-title"></div>
+        <button class="done-btn" onclick="completeDiary()">완료 ✓</button>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="togglePanel('sticker')">🌸 스티커</button>
+        <button class="tool-btn" onclick="togglePanel('photo')">📷 사진</button>
+        <button class="tool-btn" id="mood-btn" onclick="cycleMood()">😊 기분</button>
+      </div>
+      <div class="diary-canvas" id="diary-canvas">
+        <textarea class="diary-textarea" id="diary-textarea" placeholder="오늘 하루는 어땠나요? ✍️"></textarea>
+      </div>
+      <div class="sticker-panel" id="sticker-panel">
+        <p class="panel-title">스티커 골라서 붙여봐요!</p>
+        <div class="sticker-grid" id="sticker-grid"></div>
+      </div>
+      <div class="photo-panel" id="photo-panel">
+        <div class="photo-upload-area" onclick="document.getElementById('photo-input').click()">
+          📷 사진을 눌러서 추가해요
+        </div>
+        <input type="file" id="photo-input" accept="image/*" multiple onchange="handlePhotos(event)">
+        <div class="preview-photos" id="preview-photos"></div>
+      </div>
+    </div>
+
+    <!-- 완성 화면 -->
+    <div class="screen" id="screen-done">
+      <div class="done-wrap">
+        <h2> 일기 완성! </h2>
+        <p class="done-sub">오늘도 소중한 하루 기록했어요</p>
+        <div class="done-card">
+          <div class="done-date" id="done-date"></div>
+          <div class="done-text" id="done-text"></div>
+          <div class="done-stickers" id="done-stickers"></div>
+        </div>
+        <button class="back-to-cal" onclick="goToCalendar()">캘린더로 돌아가기 </button>
+<button class="edit-btn" id="edit-btn" onclick="editDiary()" style="display:none;">✏️ 수정하기</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
